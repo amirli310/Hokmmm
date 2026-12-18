@@ -54,8 +54,8 @@ export const MultiplayerModal: React.FC<MultiplayerModalProps> = ({
   const isHost = roomState ? roomState.myPlayerId === roomState.hostId : false;
 
   return (
-    <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-slate-900 border border-emerald-500/40 rounded-3xl p-6 max-w-lg w-full shadow-2xl flex flex-col gap-5 text-right text-slate-200 max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-3">
+      <div className="bg-slate-900 border border-emerald-500/40 rounded-3xl p-5 sm:p-6 max-w-lg w-full shadow-2xl flex flex-col gap-4 sm:gap-5 text-right text-slate-200 max-h-[92dvh] overflow-y-auto">
         <div className="flex items-center justify-between border-b border-slate-800 pb-4">
           <div className="flex items-center gap-2.5 text-emerald-400">
             <Users className="w-5 h-5" />

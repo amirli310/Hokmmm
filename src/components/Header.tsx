@@ -58,134 +58,143 @@ export const Header: React.FC<HeaderProps> = ({
   const trickTarget = mode === '3p' ? '۹' : '۷';
 
   return (
-    <header className="w-full bg-slate-900/95 backdrop-blur text-white shadow-xl border-b border-emerald-500/30 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      {/* Zone 1: Brand */}
-      <div className="flex items-center gap-3 shrink-0">
-        <div className="bg-emerald-600 p-2 rounded-xl shadow-inner flex items-center justify-center">
-          <Crown className="w-5 h-5 text-amber-300" />
+    <header className="w-full shrink-0 bg-slate-900/95 backdrop-blur text-white shadow-lg border-b border-emerald-500/30 px-2.5 sm:px-4 py-1.5 sm:py-2">
+      <div className="w-full max-w-6xl mx-auto flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-3 gap-y-1.5">
+        {/* Zone 1: Brand */}
+        <div className="flex items-center gap-2 shrink-0 order-1">
+          <div className="bg-emerald-600 p-1.5 rounded-lg shadow-inner flex items-center justify-center">
+            <Crown className="w-4 h-4 text-amber-300" />
+          </div>
+          <div className="leading-tight">
+            <h1 className="text-sm sm:text-base font-bold tracking-tight text-emerald-400 whitespace-nowrap">
+              حکم ایرانی
+            </h1>
+            <div className="text-[10px] sm:text-[11px] text-slate-400 flex items-center gap-1 whitespace-nowrap">
+              <span>{modeLabel}</span>
+              <span aria-hidden="true">·</span>
+              <span className="tabular-nums">تا {targetScore}</span>
+              {isOnline && roomCode && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span className="text-amber-300 font-mono">{roomCode}</span>
+                </>
+              )}
+            </div>
+          </div>
         </div>
-        <div>
-          <h1 className="text-base sm:text-lg font-bold tracking-tight text-emerald-400 whitespace-nowrap">
-            حکم ایرانی
-          </h1>
-          <div className="text-xs text-slate-400 flex items-center gap-1.5 whitespace-nowrap">
-            <span>{modeLabel}</span>
-            <span aria-hidden="true">·</span>
-            <span className="tabular-nums">تا {targetScore} امتیاز</span>
-            {isOnline && roomCode && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span className="text-amber-300 font-mono">اتاق {roomCode}</span>
-              </>
+
+        {/* Zone 3: Actions (placed beside Brand on mobile/tablet, end on desktop) */}
+        <div className="flex items-center gap-1 sm:gap-1.5 shrink-0 order-2 lg:order-3">
+          <button
+            type="button"
+            onClick={onOpenMultiplayer}
+            className={`px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium border flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap ${
+              isOnline
+                ? 'bg-emerald-600/30 border-emerald-400 text-emerald-200 hover:bg-emerald-600/40'
+                : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700'
+            }`}
+            title="بازی آنلاین با دوستان"
+          >
+            <Users className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+            <span className="hidden sm:inline">{isOnline ? 'اتاق آنلاین' : 'آنلاین'}</span>
+          </button>
+
+          {!isOnline && (
+            <button
+              type="button"
+              onClick={onOpenSettings}
+              className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 flex items-center gap-1 text-xs transition-colors cursor-pointer whitespace-nowrap"
+              title="تنظیمات و ظاهر میز"
+            >
+              <Sliders className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <span className="hidden xl:inline">تنظیمات</span>
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={onOpenStats}
+            className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition-colors cursor-pointer"
+            title="آمار بازی"
+          >
+            <BarChart3 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+          </button>
+
+          <button
+            type="button"
+            onClick={onToggleSound}
+            className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition-colors cursor-pointer"
+            title={soundEnabled ? 'قطع صدا' : 'وصل صدا'}
+          >
+            {soundEnabled ? (
+              <Volume2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+            ) : (
+              <VolumeX className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenRules}
+            className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition-colors cursor-pointer"
+            title="قوانین بازی"
+          >
+            <HelpCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+          </button>
+
+          {!isOnline && (
+            <button
+              type="button"
+              onClick={onResetGame}
+              className="p-1.5 rounded-lg bg-rose-900/40 hover:bg-rose-900/60 text-rose-300 hover:text-white border border-rose-700/50 transition-colors cursor-pointer"
+              title="شروع مجدد بازی"
+            >
+              <RotateCcw className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+            </button>
+          )}
+        </div>
+
+        {/* Zone 2: Scores & Trump (full compact bar on mobile, middle zone on desktop) */}
+        <div className="w-full lg:w-auto flex items-center justify-center gap-2.5 sm:gap-4 bg-slate-800/80 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-xl border border-slate-700 order-3 lg:order-2 overflow-hidden">
+          {scores.map((entry, idx) => (
+            <React.Fragment key={entry.label}>
+              {idx > 0 && <div className="h-5 w-px bg-slate-700 shrink-0"></div>}
+              <div className="flex items-center gap-1.5 min-w-0">
+                <span className={`text-[10px] sm:text-xs font-medium truncate max-w-[68px] sm:max-w-[96px] ${entry.accent}`}>
+                  {entry.label}:
+                </span>
+                <span className="text-xs sm:text-sm font-bold tabular-nums whitespace-nowrap">
+                  {entry.score}
+                  <span className="text-[10px] sm:text-xs font-normal text-slate-400 mr-1">
+                    ({entry.tricks}/{trickTarget})
+                  </span>
+                </span>
+              </div>
+            </React.Fragment>
+          ))}
+
+          <div className="h-5 w-px bg-slate-700 shrink-0"></div>
+
+          <div className="flex items-center gap-1 whitespace-nowrap shrink-0">
+            <Shield className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+            {trumpObj ? (
+              <div className="text-xs sm:text-sm flex items-center gap-1">
+                <span className={`font-bold ${trumpObj.badgeColor}`}>
+                  {trumpObj.name} {trumpObj.symbol}
+                </span>
+                {hakemName && (
+                  <span className="hidden sm:inline text-[10px] text-slate-400">
+                    ({hakemName})
+                  </span>
+                )}
+              </div>
+            ) : (
+              <span className="text-[11px] text-slate-400">
+                {hakemName ? hakemName : 'تعیین حاکم'}
+              </span>
             )}
           </div>
         </div>
-      </div>
-
-      {/* Zone 2: Scores & Trump */}
-      <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-5 bg-slate-800/80 px-4 py-2 rounded-2xl border border-slate-700">
-        {scores.map((entry, idx) => (
-          <React.Fragment key={entry.label}>
-            {idx > 0 && <div className="h-7 w-px bg-slate-700"></div>}
-            <div className="text-center">
-              <span className={`text-xs font-medium block whitespace-nowrap ${entry.accent}`}>
-                {entry.label}
-              </span>
-              <div className="text-sm sm:text-base font-bold tabular-nums whitespace-nowrap">
-                {entry.score} <span className="text-xs font-normal text-slate-300">امتیاز</span>{' '}
-                <span className="text-xs text-slate-300">
-                  ({entry.tricks}/{trickTarget} دست)
-                </span>
-              </div>
-            </div>
-          </React.Fragment>
-        ))}
-
-        <div className="h-7 w-px bg-slate-700 hidden sm:block"></div>
-
-        <div className="flex items-center gap-1.5 whitespace-nowrap">
-          <Shield className="w-4 h-4 text-amber-400 shrink-0" />
-          {trumpObj ? (
-            <div className="text-sm flex items-center gap-1">
-              <span className="text-slate-300">حکم:</span>
-              <span className={`font-bold text-base ${trumpObj.badgeColor}`}>
-                {trumpObj.name} {trumpObj.symbol}
-              </span>
-              {hakemName && <span className="text-xs text-slate-400">({hakemName})</span>}
-            </div>
-          ) : (
-            <span className="text-xs text-slate-400">
-              {hakemName ? `حاکم: ${hakemName}` : 'انتخاب حاکم'}
-            </span>
-          )}
-        </div>
-      </div>
-
-      {/* Zone 3: Actions */}
-      <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button
-          type="button"
-          onClick={onOpenMultiplayer}
-          className={`px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
-            isOnline
-              ? 'bg-emerald-600/30 border-emerald-400 text-emerald-200 hover:bg-emerald-600/40'
-              : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700'
-          }`}
-          title="بازی آنلاین با دوستان"
-        >
-          <Users className="w-4 h-4" />
-          <span>{isOnline ? 'اتاق آنلاین' : 'بازی آنلاین'}</span>
-        </button>
-
-        {!isOnline && (
-          <button
-            type="button"
-            onClick={onOpenSettings}
-            className="p-2 sm:px-3 sm:py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 flex items-center gap-1.5 text-xs sm:text-sm transition-colors cursor-pointer whitespace-nowrap"
-            title="تنظیمات و ظاهر میز"
-          >
-            <Sliders className="w-4 h-4" />
-            <span className="hidden md:inline">تنظیمات</span>
-          </button>
-        )}
-
-        <button
-          type="button"
-          onClick={onOpenStats}
-          className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition-colors cursor-pointer"
-          title="آمار بازی"
-        >
-          <BarChart3 className="w-4 h-4" />
-        </button>
-
-        <button
-          type="button"
-          onClick={onToggleSound}
-          className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition-colors cursor-pointer"
-          title={soundEnabled ? 'قطع صدا' : 'وصل صدا'}
-        >
-          {soundEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
-        </button>
-
-        <button
-          type="button"
-          onClick={onOpenRules}
-          className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition-colors cursor-pointer"
-          title="قوانین بازی"
-        >
-          <HelpCircle className="w-4 h-4" />
-        </button>
-
-        {!isOnline && (
-          <button
-            type="button"
-            onClick={onResetGame}
-            className="p-2 rounded-xl bg-rose-900/40 hover:bg-rose-900/60 text-rose-300 hover:text-white border border-rose-700/50 transition-colors cursor-pointer"
-            title="شروع مجدد بازی"
-          >
-            <RotateCcw className="w-4 h-4" />
-          </button>
-        )}
       </div>
     </header>
   );

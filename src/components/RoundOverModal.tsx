@@ -41,8 +41,8 @@ export const RoundOverModal: React.FC<RoundOverModalProps> = ({
   }
 
   return (
-    <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-slate-900 border border-emerald-500/40 rounded-3xl p-6 max-w-md w-full shadow-2xl flex flex-col items-center text-center gap-6">
+    <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-3">
+      <div className="bg-slate-900 border border-emerald-500/40 rounded-3xl p-5 sm:p-6 max-w-md w-full max-h-[92dvh] overflow-y-auto shadow-2xl flex flex-col items-center text-center gap-4 sm:gap-6">
         <div
           className={`w-16 h-16 rounded-3xl flex items-center justify-center shadow-lg ${
             isOurWin

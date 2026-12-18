@@ -721,7 +721,7 @@ export default function App() {
   }));
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center justify-between selection:bg-emerald-500 selection:text-white pb-4">
+    <div className="h-dvh w-full overflow-hidden bg-slate-950 text-slate-100 flex flex-col items-center selection:bg-emerald-500 selection:text-white">
       <Header
         mode={activeMode}
         targetScore={activeTargetScore}
@@ -745,7 +745,7 @@ export default function App() {
         onResetGame={() => startOfflineMatch()}
       />
 
-      <main className="w-full max-w-5xl flex-1 flex flex-col items-center justify-center p-3 sm:p-4 gap-4">
+      <main className="w-full max-w-5xl flex-1 min-h-0 flex flex-col items-center justify-between px-2 sm:px-4 py-1.5 sm:py-2.5 gap-1.5 sm:gap-2.5 overflow-hidden">
         <Table
           mode={activeMode}
           players={activeSeats}
@@ -882,10 +882,6 @@ export default function App() {
       )}
 
       {showRules && <RulesModal onClose={() => setShowRules(false)} />}
-
-      <footer className="w-full text-center py-2 text-xs text-slate-500 border-t border-slate-900">
-        بازی حکم ایرانی · حالت ۲، ۳ و ۴ نفره · آنلاین و آفلاین
-      </footer>
     </div>
   );
 }
