@@ -74,7 +74,7 @@ export const MultiplayerModal: React.FC<MultiplayerModalProps> = ({
           <span className="text-slate-300">وضعیت اتصال سرور آنلاین:</span>
           <span className={`font-bold flex items-center gap-1.5 ${connected ? 'text-emerald-400' : 'text-amber-400'}`}>
             <span className={`w-2 h-2 rounded-full ${connected ? 'bg-emerald-400' : 'bg-amber-400 animate-pulse'}`} />
-            {connected ? 'متصل' : 'در حال اتصال...'}
+            {connected ? 'متصل' : errorMsg ? 'در دسترس نیست' : 'در حال اتصال...'}
           </span>
         </div>
 
