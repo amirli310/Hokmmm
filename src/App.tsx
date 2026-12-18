@@ -113,6 +113,12 @@ export default function App() {
   // Connect WebSocket when multiplayer modal is opened or while in a room
   useEffect(() => {
     if (!showMultiplayer && !roomState) return;
+    // GitHub Pages is static hosting and cannot run this app's WebSocket server.
+    if (window.location.hostname.endsWith('github.io')) {
+      setWsConnected(false);
+      setMpError('بازی آنلاین در نسخه GitHub Pages فعال نیست؛ برای بازی آنلاین به سرور Node.js نیاز است.');
+      return;
+    }
     if (wsRef.current && wsRef.current.readyState <= WebSocket.OPEN) return;
 
     const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
