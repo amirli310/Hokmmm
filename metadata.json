@@ -1,0 +1,8 @@
+{
+  "name": "بازی حکم ایرانی",
+  "description": "یک بازی کلاسیک و جذاب حکم ۴ نفره ایرانی با هوش مصنوعی پیشرفته و قوانین استاندارد",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
