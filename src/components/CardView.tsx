@@ -12,6 +12,7 @@ interface CardViewProps {
   size?: 'xs' | 'sm' | 'md' | 'lg';
   cardBackTheme?: CardBackTheme;
   animateIn?: boolean;
+  disableHoverLift?: boolean;
   className?: string;
   style?: React.CSSProperties;
 }
@@ -33,6 +34,7 @@ export const CardView: React.FC<CardViewProps> = ({
   size = 'md',
   cardBackTheme = 'classic',
   animateIn = false,
+  disableHoverLift = false,
   className = '',
   style,
 }) => {
@@ -75,11 +77,13 @@ export const CardView: React.FC<CardViewProps> = ({
         bg-white rounded-xl shadow-lg border shrink-0
         flex flex-col justify-between select-none transition-transform transition-opacity duration-150 relative
         ${winnerGlow ? 'ring-3 sm:ring-4 ring-emerald-400 border-emerald-500 scale-105 shadow-emerald-500/40' : 'border-slate-300'}
-        ${highlight && !winnerGlow ? 'ring-2 sm:ring-3 ring-amber-400 border-amber-400 -translate-y-1 shadow-amber-400/20' : ''}
+        ${highlight && !winnerGlow ? 'ring-2 sm:ring-3 ring-amber-400 border-amber-400 shadow-amber-400/20' : ''}
         ${disabled
           ? 'opacity-45 cursor-not-allowed bg-slate-200 saturate-50'
           : onClick
-            ? 'cursor-pointer hover:-translate-y-3 hover:z-30 hover:shadow-xl focus-visible:outline-none focus-visible:-translate-y-3 focus-visible:z-30 active:scale-95'
+            ? disableHoverLift
+              ? 'cursor-pointer active:scale-95 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-emerald-400'
+              : 'cursor-pointer hover:-translate-y-3 hover:z-30 hover:shadow-xl focus-visible:outline-none focus-visible:-translate-y-3 focus-visible:z-30 active:scale-95'
             : 'cursor-default'}
         ${className}
       `}

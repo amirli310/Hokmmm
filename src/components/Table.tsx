@@ -85,23 +85,23 @@ export const Table: React.FC<TableProps> = ({
   const getSeatPositionClass = (relIdx: number) => {
     if (mode === '2p') {
       return relIdx === 0
-        ? 'bottom-2 left-1/2 -translate-x-1/2'
-        : 'top-2 left-1/2 -translate-x-1/2';
+        ? 'bottom-1.5 sm:bottom-2 left-1/2 -translate-x-1/2'
+        : 'top-1.5 sm:top-2 left-1/2 -translate-x-1/2';
     }
     if (mode === '3p') {
-      if (relIdx === 0) return 'bottom-2 left-1/2 -translate-x-1/2';
-      if (relIdx === 1) return 'top-2 right-2 sm:top-3 sm:right-6';
-      return 'top-2 left-2 sm:top-3 sm:left-6';
+      if (relIdx === 0) return 'bottom-1.5 sm:bottom-2 left-1/2 -translate-x-1/2';
+      if (relIdx === 1) return 'top-1.5 right-2 sm:top-3 sm:right-6';
+      return 'top-1.5 left-2 sm:top-3 sm:left-6';
     }
     switch (relIdx) {
       case 0:
-        return 'bottom-2 left-1/2 -translate-x-1/2';
+        return 'bottom-1.5 sm:bottom-2 left-1/2 -translate-x-1/2';
       case 1:
-        return 'right-2 top-1/2 -translate-y-1/2 sm:right-3';
+        return 'right-1.5 sm:right-3 top-1/2 -translate-y-1/2 flex-col sm:flex-row text-center sm:text-right';
       case 2:
-        return 'top-2 left-1/2 -translate-x-1/2';
+        return 'top-1.5 sm:top-2 left-1/2 -translate-x-1/2';
       default:
-        return 'left-2 top-1/2 -translate-y-1/2 sm:left-3';
+        return 'left-1.5 sm:left-3 top-1/2 -translate-y-1/2 flex-col sm:flex-row text-center sm:text-right';
     }
   };
 
@@ -132,13 +132,13 @@ export const Table: React.FC<TableProps> = ({
 
   return (
     <div
-      className={`relative w-full max-w-4xl flex-1 min-h-0 bg-gradient-to-b ${themeStyle.outer} rounded-2xl sm:rounded-3xl shadow-2xl border-4 sm:border-[6px] flex flex-col items-center overflow-hidden transition-colors duration-300`}
+      className={`relative w-full max-w-4xl flex-1 min-h-0 bg-gradient-to-b ${themeStyle.outer} rounded-2xl sm:rounded-3xl shadow-2xl border-[3px] sm:border-[6px] flex flex-col items-center overflow-hidden transition-colors duration-300`}
     >
       {/* Inner felt border */}
       <div
-        className={`absolute inset-2 sm:inset-3 rounded-xl sm:rounded-2xl border ${themeStyle.inner} pointer-events-none flex items-center justify-center`}
+        className={`absolute inset-1.5 sm:inset-3 rounded-xl sm:rounded-2xl border ${themeStyle.inner} pointer-events-none flex items-center justify-center`}
       >
-        <div className="w-40 h-40 sm:w-64 sm:h-64 rounded-full border border-white/10 flex items-center justify-center">
+        <div className="w-36 h-36 sm:w-64 sm:h-64 rounded-full border border-white/10 flex items-center justify-center">
           {trumpObj && (
             <div className={`text-5xl sm:text-6xl opacity-10 select-none ${trumpObj.badgeColor}`}>
               {trumpObj.symbol}
@@ -147,10 +147,10 @@ export const Table: React.FC<TableProps> = ({
         </div>
       </div>
 
-      {/* Top utility strip inside table (never overlaps center seats) */}
-      <div className="relative z-20 w-full flex items-center justify-between gap-2 px-2.5 sm:px-3 pt-2 pointer-events-none">
+      {/* Top utility strip inside table */}
+      <div className="relative z-20 w-full flex items-center justify-between gap-2 px-2 sm:px-3 pt-1.5 sm:pt-2 pointer-events-none">
         {statusMessage ? (
-          <div className="bg-slate-950/80 backdrop-blur-md text-amber-300 text-[11px] sm:text-xs font-medium px-2.5 py-1 rounded-lg border border-amber-500/30 shadow max-w-[60%] sm:max-w-[42%] truncate">
+          <div className="bg-slate-950/80 backdrop-blur-md text-amber-300 text-[10px] sm:text-xs font-medium px-2 sm:px-2.5 py-1 rounded-lg border border-amber-500/30 shadow max-w-[65%] sm:max-w-[44%] truncate">
             {statusMessage}
           </div>
         ) : (
@@ -161,7 +161,7 @@ export const Table: React.FC<TableProps> = ({
           <button
             type="button"
             onClick={onOpenLastTrick}
-            className="pointer-events-auto bg-slate-950/80 hover:bg-slate-900 backdrop-blur-md text-slate-200 text-[11px] sm:text-xs font-medium px-2.5 py-1 rounded-lg border border-white/15 shadow flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="pointer-events-auto bg-slate-950/80 hover:bg-slate-900 backdrop-blur-md text-slate-200 text-[10px] sm:text-xs font-medium px-2 sm:px-2.5 py-1 rounded-lg border border-white/15 shadow flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap shrink-0 active:scale-95"
           >
             <History className="w-3.5 h-3.5 text-amber-400" />
             <span>آخرین دست</span>
@@ -169,7 +169,7 @@ export const Table: React.FC<TableProps> = ({
         )}
       </div>
 
-      {/* Playing arena taking remaining space inside table */}
+      {/* Playing arena */}
       <div className="relative flex-1 min-h-0 w-full flex items-center justify-center">
         {/* Player seats */}
         {players.map(player => {
@@ -178,11 +178,12 @@ export const Table: React.FC<TableProps> = ({
           const isHakem = hakemId === player.id;
           const isWinner = phase === 'TRICK_END' && trickWinnerId === player.id;
           const isFriendly = player.team === myTeam;
+          const isSideSeat = mode === '4p' && (relIdx === 1 || relIdx === 3);
 
           return (
             <div
               key={player.id}
-              className={`absolute z-10 flex items-center gap-1.5 sm:gap-2 px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-xl sm:rounded-2xl transition-all duration-200 ${
+              className={`absolute z-10 flex items-center gap-1 sm:gap-2 px-1.5 sm:px-2.5 py-1 sm:py-1.5 rounded-xl sm:rounded-2xl transition-all duration-200 ${
                 isWinner
                   ? 'bg-emerald-500/30 ring-2 ring-emerald-400 shadow-lg scale-105'
                   : isCurrentTurn
@@ -192,7 +193,7 @@ export const Table: React.FC<TableProps> = ({
             >
               <div className="relative shrink-0">
                 <div
-                  className={`w-7 h-7 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-white font-bold shadow ${
+                  className={`w-6 h-6 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-white font-bold shadow ${
                     isFriendly ? 'bg-emerald-700' : 'bg-rose-800'
                   }`}
                 >
@@ -212,8 +213,12 @@ export const Table: React.FC<TableProps> = ({
                 )}
               </div>
 
-              <div className="text-white text-[10px] sm:text-xs leading-tight">
-                <div className="font-bold whitespace-nowrap max-w-[72px] sm:max-w-[110px] truncate">
+              <div className="text-white text-[9.5px] sm:text-xs leading-tight">
+                <div
+                  className={`font-bold whitespace-nowrap truncate ${
+                    isSideSeat ? 'max-w-[54px] sm:max-w-[100px]' : 'max-w-[82px] sm:max-w-[116px]'
+                  }`}
+                >
                   {player.name}
                 </div>
                 <div className="text-emerald-300/90 tabular-nums whitespace-nowrap">
@@ -236,7 +241,7 @@ export const Table: React.FC<TableProps> = ({
 
         {/* Center played-card cluster */}
         <div
-          className={`relative w-[176px] h-[168px] sm:w-[230px] sm:h-[218px] md:w-[260px] md:h-[244px] flex items-center justify-center pointer-events-none ${
+          className={`relative w-[156px] h-[156px] sm:w-[228px] sm:h-[214px] md:w-[260px] md:h-[244px] flex items-center justify-center pointer-events-none ${
             phase === 'TRICK_END' ? 'animate-trick-collect' : ''
           }`}
         >
@@ -264,7 +269,7 @@ export const Table: React.FC<TableProps> = ({
                   >
                     <CardView
                       card={play.card}
-                      size="sm"
+                      size="xs"
                       className="sm:w-[66px] sm:h-[94px] sm:text-sm sm:p-1.5"
                       animateIn={true}
                       winnerGlow={phase === 'TRICK_END' && trickWinnerId === play.playerId}
