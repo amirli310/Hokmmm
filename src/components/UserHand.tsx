@@ -185,6 +185,7 @@ export const UserHand: React.FC<UserHandProps> = ({
   const pointerStartRef = useRef<{ x: number; y: number; cardId: string | null } | null>(null);
   const movedEnoughRef = useRef<boolean>(false);
   const activeIdRef = useRef<string | null>(null);
+  const prevCanPlayRef = useRef<boolean>(false);
 
   useEffect(() => {
     const el = dockRef.current;
@@ -214,6 +215,18 @@ export const UserHand: React.FC<UserHandProps> = ({
       setIsSwiping(false);
     }
   }, [hand.length]);
+
+  useEffect(() => {
+    const canPlayNow = isMyTurn && hand.length > 0;
+    if (canPlayNow && !prevCanPlayRef.current) {
+      setIsFanned(true);
+      setActiveCardId(null);
+      activeIdRef.current = null;
+      setIsSwiping(false);
+      pointerStartRef.current = null;
+    }
+    prevCanPlayRef.current = canPlayNow;
+  }, [isMyTurn, hand.length]);
 
   useEffect(() => {
     if (!isFanned) return;
@@ -507,8 +520,8 @@ export const UserHand: React.FC<UserHandProps> = ({
           className="fixed inset-0 z-50 flex flex-col justify-end items-center pb-[env(safe-area-inset-bottom)]"
           onClick={handleCloseFan}
         >
-          {/* Backdrop */}
-          <div className="absolute inset-0 bg-slate-950/65 backdrop-blur-[2px]" />
+          {/* Transparent click-outside layer (no blur so the table stays sharp) */}
+          <div className="absolute inset-0 bg-transparent" />
 
           {/* Live selected card preview while swiping or hovering */}
           <div
